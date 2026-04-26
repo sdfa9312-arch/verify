@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ brand_name }} Verification</title>
+  <meta name="theme-color" content="#05020d" />
+
+  <style>
+    :root {
+      --bg: #030208;
+      --panel: rgba(12, 8, 25, .74);
+      --panel-soft: rgba(18, 11, 38, .56);
+      --line: rgba(177, 113, 255, .18);
+      --line-soft: rgba(255, 255, 255, .08);
+      --text: #fbf8ff;
+      --muted: #b8accf;
+      --muted-2: #9187a9;
+      --purple: #8f46ff;
+      --purple-2: #c076ff;
+      --green: #5dffbf;
+      --red: #ff4d6d;
+      --yellow: #ffd166;
+      --radius: 30px;
+      --shadow: 0 30px 110px rgba(0, 0, 0, .72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(151, 71, 255, .34), transparent 32%),
+        radial-gradient(circle at 12% 22%, rgba(122, 55, 255, .20), transparent 28%),
+        radial-gradient(circle at 90% 72%, rgba(193, 113, 255, .16), transparent 30%),
+        linear-gradient(145deg, #010104 0%, #060211 42%, #030109 100%);
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: fixed;
+      inset: -120px;
+      z-index: -4;
+      pointer-events: none;
+      background-repeat: repeat;
+      will-change: transform;
+    }
+
+    .stars {
+      opacity: .32;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.60) 0 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(192,118,255,.42) 0 1px, transparent 1.7px);
+      background-size: 82px 82px, 136px 136px;
+      animation: starsDriftA 38s linear infinite;
+    }
+
+    .stars::before {
+      opacity: .18;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.50) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(143,70,255,.38) 0 1px, transparent 1.6px);
+      background-size: 120px 120px, 190px 190px;
+      animation: starsDriftB 62s linear infinite;
+    }
+
+    .stars::after {
+      opacity: .14;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.38) 0 1px, transparent 1.5px);
+      background-size: 48px 48px;
+      animation: starsDriftC 24s linear infinite;
+    }
+
+    @keyframes starsDriftA {
+      to { transform: translate3d(90px, 70px, 0); }
+    }
+
+    @keyframes starsDriftB {
+      to { transform: translate3d(-80px, 110px, 0); }
+    }
+
+    @keyframes starsDriftC {
+      to { transform: translate3d(60px, -70px, 0); }
+    }
+
+    .orb {
+      position: fixed;
+      z-index: -3;
+      pointer-events: none;
+      border-radius: 999px;
+      filter: blur(54px);
+      opacity: .26;
+      animation: orbFloat 9s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 280px;
+      height: 280px;
+      left: -80px;
+      top: 18%;
+      background: #742cff;
+    }
+
+    .orb.two {
+      width: 340px;
+      height: 340px;
+      right: -130px;
+      bottom: 8%;
+      background: #a855f7;
+      animation-delay: -3s;
+    }
+
+    .orb.three {
+      width: 220px;
+      height: 220px;
+      left: 48%;
+      bottom: -130px;
+      background: #4f22b8;
+      animation-delay: -6s;
+    }
+
+    @keyframes orbFloat {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(18px, -20px, 0) scale(1.06); }
+    }
+
+    .wrap {
+      width: min(1120px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      margin-bottom: 38px;
+      border: 1px solid var(--line-soft);
+      border-radius: 24px;
+      background: rgba(5, 3, 14, .62);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .25);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .mini-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(192, 118, 255, .35);
+      box-shadow: 0 0 28px rgba(143, 70, 255, .35);
+    }
+
+    .brand-text {
+      font-weight: 950;
+      letter-spacing: -.04em;
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    nav a {
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #ddd3f2;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      border-color: rgba(192, 118, 255, .24);
+      background: rgba(255, 255, 255, .055);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero {
+      padding: 10px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid rgba(192, 118, 255, .22);
+      border-radius: 999px;
+      background: rgba(143, 70, 255, .08);
+      color: #e7d8ff;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 0 40px rgba(143, 70, 255, .12);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 20px var(--green);
+    }
+
+    .badge.expired .pulse,
+    .badge.error .pulse,
+    .badge.blocked .pulse {
+      background: var(--red);
+      box-shadow: 0 0 20px var(--red);
+    }
+
+    .badge.ready .pulse {
+      background: var(--yellow);
+      box-shadow: 0 0 20px var(--yellow);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: .88;
+      letter-spacing: -.075em;
+    }
+
+    .grad {
+      color: transparent;
+      background: linear-gradient(135deg, #fff 8%, #d9c0ff 38%, #9b5cff 76%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 0 60px rgba(143, 70, 255, .18);
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 18px;
+      border-radius: 17px;
+      text-decoration: none;
+      font-weight: 950;
+      transition: .2s ease;
+    }
+
+    .btn.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      box-shadow: 0 18px 55px rgba(143, 70, 255, .30);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 70px rgba(143, 70, 255, .42);
+    }
+
+    .btn.ghost {
+      color: #eadfff;
+      border: 1px solid rgba(255, 255, 255, .11);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .btn.ghost:hover {
+      border-color: rgba(192, 118, 255, .28);
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel), var(--panel-soft));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 28%, rgba(143,70,255,.09));
+    }
+
+    .card-inner {
+      position: relative;
+      padding: 30px;
+    }
+
+    .logo-hero {
+      display: block;
+      width: min(320px, 72vw);
+      height: auto;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 40px rgba(143, 70, 255, .35));
+    }
+
+    .status-box {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 22px;
+      background: rgba(0, 0, 0, .20);
+    }
+
+    .status-top {
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .message {
+      margin: 0;
+      color: #cfc4e5;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .small {
+      margin: 16px 2px 0;
+      color: var(--muted-2);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 34px;
+      padding: 18px 4px;
+      color: #817795;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: #bda7ec;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 860px) {
+      .wrap {
+        padding: 16px;
+      }
+
+      header {
+        align-items: center;
+      }
+
+      nav {
+        display: none;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .lead {
+        margin: auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .card-inner {
+        padding: 22px;
+      }
+
+      .logo-hero {
+        width: min(260px, 74vw);
+      }
+
+      footer {
+        justify-content: center;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: clamp(42px, 15vw, 68px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        border-radius: 20px;
+      }
+
+      .mini-logo {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-text {
+        font-size: 15px;
+      }
+
+      h1 {
+        letter-spacing: -.065em;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stars,
+      .stars::before,
+      .stars::after,
+      .orb {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand-mark" href="https://moealturej.com">
+        <img class="mini-logo" src="{{ logo_url }}" alt="{{ brand_name }} logo">
+        <div class="brand-text">
+          moealturej
+          <span>verification</span>
+        </div>
+      </a>
+
+      <nav aria-label="Quick links">
+        <a href="https://moealturej.com">Main Site</a>
+        <a href="https://moealturej.com/products">Products</a>
+        <a href="https://moealturej.com/downloads">Downloads</a>
+        <a href="https://moealturej.com/status">Status</a>
+        <a href="https://moealturej.com/discord">Discord</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge {{ status }}">
+          <span class="pulse"></span>
+          Secure Discord verification
+        </div>
+
+        <h1>
+          <span class="grad">Verify.</span><br>
+          Unlock access.
+        </h1>
+
+        <p class="lead">{{ message }}</p>
+
+        <div class="actions">
+          {% if auth_url %}
+            <a class="btn primary" href="{{ auth_url }}">Verify with Discord</a>
+          {% endif %}
+
+          <a class="btn ghost" href="https://moealturej.com">Visit main site</a>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Verification card">
+        <div class="card-inner">
+          <img class="logo-hero" src="{{ logo_url }}" alt="{{ brand_name }} verification logo">
+
+          <div class="status-box">
+            <div class="status-top">Verification session</div>
+
+            <p class="message">
+              Sign in with Discord to verify your account and unlock access to the server.
+              Your role will be applied automatically once verification is complete.
+            </p>
+
+            <p class="small">
+              Keep this tab open until verification completes. This system is used to protect the server from abuse.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© {{ brand_name }}. Secure verification portal.</span>
+
+      <span>
+        <a href="https://moealturej.com/privacy-policy">Privacy</a>
+        ·
+        <a href="https://moealturej.com/tos">Terms</a>
+        ·
+        <a href="https://moealturej.com/refund-policy">Refunds</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
